@@ -6,6 +6,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      kun_mac:
+        description: Byg kun Mac-appen
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -15,13 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: windows-latest
-            args: ''
-          - platform: ubuntu-22.04
-            args: ''
-          - platform: macos-latest
-            args: '--target universal-apple-darwin'
+        # Intel-Mac: Apple-chip-maskinerne er ofte optaget. universal virker paa begge slags Mac.
+        include: ${{ fromJSON(inputs.kun_mac && '[{"platform":"macos-15-intel","args":"--target universal-apple-darwin"}]' || '[{"platform":"windows-latest","args":""},{"platform":"ubuntu-22.04","args":""},{"platform":"macos-15-intel","args":"--target universal-apple-darwin"}]') }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ startsWith(matrix.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
         with:
