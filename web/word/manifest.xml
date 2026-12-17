@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>baa4cf6a-817f-4dbb-ae26-7aa40dd76ca5</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>OpenMat</ProviderName>
+  <DefaultLocale>da-DK</DefaultLocale>
+  <DisplayName DefaultValue="OpenMat"/>
+  <Description DefaultValue="Beregn, løs ligninger og tegn grafer direkte i Word."/>
+  <IconUrl DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/logo-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/logo-80.png"/>
+  <SupportUrl DefaultValue="https://github.com/frederikl727-byte/openmat"/>
+  <Hosts><Host Name="Document"/></Hosts>
+  <Requirements><Sets DefaultMinVersion="1.3"><Set Name="WordApi"/></Sets></Requirements>
+  <DefaultSettings><SourceLocation DefaultValue="https://frederikl727-byte.github.io/openmat/word/taskpane.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="OpenMat.Tab">
+              <Group id="OpenMat.Group">
+                <Label resid="Group.Label"/>
+                <Icon><bt:Image size="16" resid="logo.16"/><bt:Image size="32" resid="logo.32"/><bt:Image size="80" resid="logo.80"/></Icon>
+                <Control xsi:type="Button" id="OpenMat.Calc">
+                  <Label resid="Calc.Label"/>
+                  <Supertip><Title resid="Calc.Label"/><Description resid="Calc.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="calc.16"/><bt:Image size="32" resid="calc.32"/><bt:Image size="80" resid="calc.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>omCalc</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="OpenMat.Solve">
+                  <Label resid="Solve.Label"/>
+                  <Supertip><Title resid="Solve.Label"/><Description resid="Solve.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="solve.16"/><bt:Image size="32" resid="solve.32"/><bt:Image size="80" resid="solve.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>omSolve</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="OpenMat.Plot">
+                  <Label resid="Plot.Label"/>
+                  <Supertip><Title resid="Plot.Label"/><Description resid="Plot.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="plot.16"/><bt:Image size="32" resid="plot.32"/><bt:Image size="80" resid="plot.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>omPlot</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="OpenMat.Define">
+                  <Label resid="Define.Label"/>
+                  <Supertip><Title resid="Define.Label"/><Description resid="Define.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="define.16"/><bt:Image size="32" resid="define.32"/><bt:Image size="80" resid="define.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>omDefine</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="OpenMat.Pane">
+                  <Label resid="Pane.Label"/>
+                  <Supertip><Title resid="Pane.Label"/><Description resid="Pane.Tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="logo.16"/><bt:Image size="32" resid="logo.32"/><bt:Image size="80" resid="logo.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>OpenMatPane</TaskpaneId><SourceLocation resid="Taskpane.Url"/></Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="logo.16" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/logo-16.png"/>
+        <bt:Image id="logo.32" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/logo-32.png"/>
+        <bt:Image id="logo.80" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/logo-80.png"/>
+        <bt:Image id="calc.16" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/calc-16.png"/>
+        <bt:Image id="calc.32" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/calc-32.png"/>
+        <bt:Image id="calc.80" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/calc-80.png"/>
+        <bt:Image id="solve.16" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/solve-16.png"/>
+        <bt:Image id="solve.32" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/solve-32.png"/>
+        <bt:Image id="solve.80" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/solve-80.png"/>
+        <bt:Image id="plot.16" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/plot-16.png"/>
+        <bt:Image id="plot.32" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/plot-32.png"/>
+        <bt:Image id="plot.80" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/plot-80.png"/>
+        <bt:Image id="define.16" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/define-16.png"/>
+        <bt:Image id="define.32" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/define-32.png"/>
+        <bt:Image id="define.80" DefaultValue="https://frederikl727-byte.github.io/openmat/word/icons/define-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://frederikl727-byte.github.io/openmat/word/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://frederikl727-byte.github.io/openmat/word/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="OpenMat"/>
+        <bt:String id="Group.Label" DefaultValue="Matematik"/>
+        <bt:String id="Calc.Label" DefaultValue="Beregn"/>
+        <bt:String id="Solve.Label" DefaultValue="Løs ligning"/>
+        <bt:String id="Plot.Label" DefaultValue="Graf"/>
+        <bt:String id="Define.Label" DefaultValue="Definer"/>
+        <bt:String id="Pane.Label" DefaultValue="Panel"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Calc.Tip" DefaultValue="Beregn ligningen ved markøren."/>
+        <bt:String id="Solve.Tip" DefaultValue="Løs ligningen ved markøren."/>
+        <bt:String id="Plot.Tip" DefaultValue="Tegn grafen og indsæt den under ligningen."/>
+        <bt:String id="Define.Tip" DefaultValue="Definer en variabel eller funktion, fx a=5."/>
+        <bt:String id="Pane.Tip" DefaultValue="Indstillinger og felt til at skrive matematik."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

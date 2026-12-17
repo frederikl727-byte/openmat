@@ -1,0 +1,15 @@
+{
+  "name": "openmat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Matematik i Word og som app: beregn, løs ligninger og tegn grafer.",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

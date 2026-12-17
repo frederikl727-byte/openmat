@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Det OpenMats vindue må: almindelige app-funktioner og dialogbokse til at åbne og gemme filer.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

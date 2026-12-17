@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMat</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="../vendor/mathlive-fonts.css">
+<link rel="stylesheet" href="../vendor/mathlive-static.css">
+<link rel="stylesheet" href="taskpane.css">
+<script defer src="../vendor/mathlive.min.js"></script>
+<script defer src="../vendor/nerdamer.all.min.js"></script>
+<script defer src="../engine.js"></script>
+<script defer src="omml.js"></script>
+<script defer src="wordops.js"></script>
+<script defer src="taskpane.js"></script>
+</head>
+<body>
+<header>
+  <h1>OpenMat</h1>
+  <div class="settings">
+    <label>Vinkler <select id="angle"><option value="deg">Grader</option><option value="rad">Radianer</option></select></label>
+    <label>Cifre <select id="digits"><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
+  </div>
+</header>
+
+<section>
+  <h2>Ligningen ved markøren i Word</h2>
+  <p class="help">Skriv en ligning i Word (Alt+=), sæt markøren i den, og tryk:</p>
+  <div class="actions">
+    <button type="button" data-act="calc" class="main">Beregn</button>
+    <button type="button" data-act="solve" class="main">Løs ligning</button>
+    <button type="button" data-act="plot">Graf</button>
+    <button type="button" data-act="define">Definer</button>
+  </div>
+</section>
+
+<section>
+  <h2>Skriv her og indsæt</h2>
+  <math-field id="input" aria-label="Skriv matematik"></math-field>
+  <div id="preview" class="preview" aria-live="polite"></div>
+  <div class="actions">
+    <button type="button" id="insert" class="main">Indsæt i Word</button>
+    <button type="button" id="insertCalc">Indsæt med resultat</button>
+  </div>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+</body>
+</html>
