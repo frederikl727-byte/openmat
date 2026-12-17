@@ -10,6 +10,23 @@ OpenMat findes i tre udgaver, som deler den samme regnekerne (`web/engine.js`):
 | **Desktop-app** | Windows, Linux Mint/Ubuntu og Mac |
 | **Webudgave** | Enhver nyere browser |
 
+## Installer appen
+
+Hent filen til dit system på [download-siden](https://github.com/frederikl727-byte/openmat/releases/latest).
+
+- **Windows:** Kør `x64-setup.exe`. Appen er ikke signeret, så Windows kan advare: vælg **Flere oplysninger** → **Kør alligevel**.
+- **Linux Mint 21+ / Ubuntu 22.04+:** Dobbeltklik på `.deb`-filen og vælg **Installer pakke**. Alternativt: gør `.AppImage`-filen kørbar og start den.
+- **Mac:** Åbn `.dmg`-filen og træk OpenMat til **Programmer**. Appen er ikke signeret hos Apple. Bliver den blokeret, så vælg **Systemindstillinger** → **Anonymitet & sikkerhed** → **Åbn alligevel**.
+- **Uden installation:** Brug [webudgaven](https://frederikl727-byte.github.io/openmat/).
+
+## Installer i Word
+
+Hent først [manifest.xml](https://frederikl727-byte.github.io/openmat/word/manifest.xml) (højreklik → Gem link som).
+
+- **Word på nettet (også Linux):** **Tilføjelsesprogrammer** → **Flere tilføjelsesprogrammer** → **Mine tilføjelsesprogrammer** → **Upload mit tilføjelsesprogram**, og vælg filen. Skoler og firmaer kan have slået det fra.
+- **Word på Windows:** Installer [Node.js](https://nodejs.org), og kør `npx office-addin-dev-settings sideload manifest.xml desktop --app word` i mappen med filen.
+- **Word på Mac:** Læg filen i `~/Library/Containers/com.microsoft.Word/Data/Documents/wef` (opret mappen, hvis den mangler), og genstart Word. OpenMat ligger under **Tilføjelsesprogrammer**.
+
 ## Brug i Word
 
 Skriv en ligning med **Alt+=**, sæt markøren i den, og brug fanen **OpenMat**:
